@@ -14,6 +14,32 @@ ANetGameMode::ANetGameMode()
 	PlayerStateClass = ANetPlayerState::StaticClass();
 }
 
+void ANetGameMode::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+}
+
+void ANetGameMode::PostLogin(APlayerController* NewPlayer)
+{
+	Super::PostLogin(NewPlayer);
+
+	// 현재 접속한 플레이어 수를 확인합니다.
+	int32 PlayerCount = GetNumPlayers();
+
+	UE_LOG(LogTemp, Warning, TEXT("Current Player Count: %d"), PlayerCount);
+
+	// 플레이어가 2명 이상이고, 아직 게임이 시작되지 않았다면 게임 시작
+	if (PlayerCount >= 2 && !bIsGameActive)
+	{
+		bIsGameActive = true;
+
+		// 1초마다 UpdateGameTime 함수를 호출하는 타이머 시작
+		GetWorld()->GetTimerManager().SetTimer(GameTimerHandle, this, &ANetGameMode::UpdateGameTime, 1.0f, true);
+
+		UE_LOG(LogTemp, Warning, TEXT("Two players connected! Game Start!"));
+	}
+}
+
 void ANetGameMode::BeginPlay()
 {
 	Super::BeginPlay();
