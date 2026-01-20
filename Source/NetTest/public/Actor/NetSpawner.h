@@ -11,16 +11,16 @@ class NETTEST_API ANetSpawner : public AActor
 {
 	GENERATED_BODY()
 	
-public:	
-	// Sets default values for this actor's properties
+public:
 	ANetSpawner();
 
 protected:
-	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-public:	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
+	UPROPERTY(EditDefaultsOnly, Category = "Spawning")
+	TSubclassOf<class AActor> PickupClass; // 블루프린트에서 Pickup 액터 지정
+
+	void SpawnPickup();
+	FTimerHandle SpawnTimerHandle;
 
 };
